@@ -1,0 +1,132 @@
+<!-- BUID 90 - LANDING PAGE BONNE ANNÉE 2027 -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUID 90 - Bonne Année 2027</title>
+<style>
+  /* 1. BASE */
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+  body { background:#07071a; color:white; text-align:center; overflow-x:hidden; }
+
+  /* 2. ÉTOILES QUI TOMBENT */
+  .etoile { position:fixed; top:-10px; animation: tomber linear infinite; z-index:1; font-size:20px; }
+  @keyframes tomber { to { transform: translateY(110vh) rotate(360deg); } }
+
+  .container { position:relative; z-index:2; padding:30px 20px; }
+
+  /* 3. LOGO DU GROUPE */
+  .logo { background:#ffd700; color:black; display:inline-block; padding:10px 25px; border-radius:30px; font-weight:bold; font-size:20px; letter-spacing:2px; }
+  .logo span { color:#7b00ff; }
+
+  /* 4. TITRE PRINCIPAL */
+  h1 { font-size:55px; margin-top:25px; line-height:1.1; }
+  h1 span { color:#ffd700; }
+  .sous { color:#ccc; font-size:18px; margin:15px 0 30px; }
+
+  /* 5. COMPTEUR AVANT 2027 */
+  .compteur { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:35px; }
+  .box { background:white; color:#111; width:80px; padding:15px 5px; border-radius:15px; }
+  .box b { font-size:28px; display:block; }
+  .box small { font-size:12px; }
+
+  /* 6. CARTE VOEUX */
+  .carte { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.25); max-width:620px; margin:0 auto; padding:30px 25px; border-radius:20px; }
+  .carte h2 { color:#ffd700; margin-bottom:12px; }
+  .carte p { line-height:1.7; font-size:17px; color:#eee; }
+
+  /* 7. 3 VOEUX DU GROUPE */
+  .voeux { display:flex; justify-content:center; gap:15px; flex-wrap:wrap; margin:30px 0; }
+  .voeu { background:#151530; padding:20px; border-radius:15px; width:180px; }
+  .voeu .emoji { font-size:35px; }
+  .voeu h3 { margin:10px 0 5px; color:#ffd700; }
+  .voeu p { font-size:14px; color:#bbb; }
+
+  /* 8. BOUTON */
+  .btn { background:#ffd700; color:black; border:none; padding:14px 30px; border-radius:30px; font-weight:bold; font-size:17px; cursor:pointer; }
+  .btn:hover { background:white; }
+
+  /* 9. PIED DE PAGE */
+  footer { margin-top:40px; color:#888; font-size:14px; }
+  footer b { color:white; }
+
+  /* 10. SUR TÉLÉPHONE */
+  @media (max-width:600px){ h1{font-size:38px;} }
+</style>
+</head>
+<body>
+
+<!-- Étoiles / Confettis -->
+<span class="etoile" style="left:5%; animation-duration:3s;">✨</span>
+<span class="etoile" style="left:20%; animation-duration:4s;">🎉</span>
+<span class="etoile" style="left:40%; animation-duration:3.5s;">⭐</span>
+<span class="etoile" style="left:60%; animation-duration:5s;">🎊</span>
+<span class="etoile" style="left:80%; animation-duration:3s;">✨</span>
+<span class="etoile" style="left:92%; animation-duration:4.2s;">🎉</span>
+
+<div class="container">
+
+  <!-- LOGO -->
+  <div class="logo">BUID <span>90</span></div>
+
+  <!-- TITRE -->
+  <h1>Bonne Année<br><span>2027 !</span></h1>
+  <p class="sous">De la part de tout le groupe BUID 90 🎄</p>
+
+  <!-- COMPTEUR -->
+  <div class="compteur">
+    <div class="box"><b id="j">00</b><small>Jours</small></div>
+    <div class="box"><b id="h">00</b><small>Heures</small></div>
+    <div class="box"><b id="m">00</b><small>Minutes</small></div>
+    <div class="box"><b id="s">00</b><small>Secondes</small></div>
+  </div>
+  <p style="margin-bottom:30px; color:#ccc;">Avant d'entrer en 2027</p>
+
+  <!-- MESSAGE -->
+  <div class="carte">
+    <h2>💛 Notre Message Pour Vous</h2>
+    <p>
+      2026 nous a appris à construire, à apprendre et à grandir ensemble.<br><br>
+      En 2027, le groupe <b>BUID 90</b> vous souhaite :<br>
+      la santé, la paix, la réussite et beaucoup de projets qui aboutissent.<br><br>
+      Merci de nous avoir soutenus. On construit l'avenir ensemble !
+    </p>
+  </div>
+
+  <!-- 3 VOEUX -->
+  <div class="voeux">
+    <div class="voeu"><div class="emoji">❤️</div><h3>Santé</h3><p>Une année en pleine forme</p></div>
+    <div class="voeu"><div class="emoji">🚀</div><h3>Réussite</h3><p>Tous vos projets réussissent</p></div>
+    <div class="voeu"><div class="emoji">💰</div><h3>Prospérité</h3><p>Une année de bénédictions</p></div>
+  </div>
+
+  <!-- BOUTON -->
+  <button class="btn" onclick="feter()">🎉 Cliquer pour fêter avec BUID 90</button>
+
+  <footer>
+    © 2026 - Groupe <b>BUID 90</b> - On construit, on apprend, on réussit<br>
+    Fait avec ❤️ pour la fin d'année
+  </footer>
+</div>
+
+<script>
+  // Compte à rebours vers le 1er Janvier 2027
+  function majCompteur(){
+    const fin = new Date("Jan 1, 2027 00:00:00").getTime();
+    const now = new Date().getTime();
+    const diff = fin - now;
+    document.getElementById("j").innerText = Math.floor(diff / (1000*60*60*24));
+    document.getElementById("h").innerText = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    document.getElementById("m").innerText = Math.floor((diff % (1000*60*60)) / (1000*60));
+    document.getElementById("s").innerText = Math.floor((diff % (1000*60)) / 1000);
+  }
+  setInterval(majCompteur, 1000); majCompteur();
+
+  function feter(){
+    alert("🎉 BONNE ANNÉE 2027 DE LA PART DE BUID 90 ! 🎊\nQue cette année soit la meilleure !");
+  }
+</script>
+
+</body>
+</html>
